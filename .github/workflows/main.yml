@@ -1,0 +1,31 @@
+name: ai-sast
+
+on:
+  push:
+    branches: [main]      # your default branch
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: read          # pull the scanner image
+  security-events: write  # upload the report to code scanning
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: v10o/ai-sast/.github/actions/scan@v1
+        with:
+          ollama-api-key: ${{ secrets.OLLAMA_API_KEY }}
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: ai-sast-report
+          path: ai-sast-report.sarif
+          if-no-files-found: ignore
+      - if: always()
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: ai-sast-report.sarif
