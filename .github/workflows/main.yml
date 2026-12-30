@@ -25,7 +25,3 @@ jobs:
           name: ai-sast-report
           path: ai-sast-report.sarif
           if-no-files-found: ignore
-      - if: always()
-        uses: github/codeql-action/upload-sarif@v3
-        with:
-          sarif_file: ai-sast-report.sarif
