@@ -19,9 +19,3 @@ jobs:
       - uses: v10o/ai-sast/.github/actions/scan@v1
         with:
           ollama-api-key: ${{ secrets.OLLAMA_API_KEY }}
-      - if: always()
-        uses: actions/upload-artifact@v7
-        with:
-          name: ai-sast-report
-          path: ai-sast-report.sarif
-          if-no-files-found: ignore
